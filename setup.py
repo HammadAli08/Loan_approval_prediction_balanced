@@ -23,5 +23,5 @@ setup(
     author='Hammad Ali Tahir',
     author_email='hammadalitahir8@gmail.com',
     packages=find_packages(),
-    install_requires=get_requirements('Requirements.txt')
+    install_requires=get_requirements('requirements.txt')
 )
