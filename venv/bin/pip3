@@ -1,4 +1,4 @@
-#!/home/hammadali08/PycharmProjects/ML_Project/venv/bin/python3.13
+#!/home/hammadali08/PycharmProjects/ML_Project/venv/bin/python
 # -*- coding: utf-8 -*-
 import re
 import sys
