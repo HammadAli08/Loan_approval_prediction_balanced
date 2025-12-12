@@ -3,258 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LoanPredict Pro - Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Loan Prediction Result</title>
     <style>
-        * {
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #43cea2, #185a9d);
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .navbar {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 20px 0;
-            border-radius: 15px;
-            margin-bottom: 30px;
-        }
-
-        .nav-content {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            padding: 0 30px;
+            height: 100vh;
         }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #ff6b6b;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            padding: 10px 15px;
-            border-radius: 25px;
-        }
-
-        .nav-links a:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .hero {
+        .result-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
             text-align: center;
-            padding: 80px 20px;
-            color: white;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            width: 500px;
         }
-
-        .hero h1 {
-            font-size: 48px;
+        h1 {
+            color: #333;
             margin-bottom: 20px;
-            animation: fadeInUp 1s ease;
         }
-
-        .hero p {
-            font-size: 20px;
-            margin-bottom: 40px;
-            opacity: 0.9;
-            animation: fadeInUp 1.2s ease;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 18px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 80px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            color: white;
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-icon {
-            font-size: 40px;
-            margin-bottom: 20px;
-            color: #ff6b6b;
-        }
-
-        .feature-card h3 {
+        .prediction {
             font-size: 22px;
-            margin-bottom: 15px;
+            font-weight: bold;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
         }
-
-        .feature-card p {
-            font-size: 16px;
-            opacity: 0.9;
+        .approved {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #155724;
         }
-
-        .footer {
-            text-align: center;
-            padding: 40px 0;
+        .not-approved {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #721c24;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #185a9d;
             color: white;
-            margin-top: 80px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
         }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            .nav-content {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
+        .btn:hover {
+            background: #0f3d66;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav class="navbar">
-            <div class="nav-content">
-                <a href="/" class="logo">Loan<span>Predict</span> Pro</a>
-                <div class="nav-links">
-                    <a href="/">Home</a>
-                    <a href="/loan_predictions">Predict</a>
-                    <a href="#about">About</a>
-                </div>
-            </div>
-        </nav>
-
-        <section class="hero">
-            <h1>Smart Loan Prediction Made Simple</h1>
-            <p>Get instant loan approval predictions with our advanced AI-powered system</p>
-            <a href="/loan_predictions" class="cta-button">
-                <i class="fas fa-rocket"></i> Get Started Now
-            </a>
-        </section>
-
-        <section class="features">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>AI-Powered Analysis</h3>
-                <p>Advanced machine learning algorithms analyze your financial data for accurate predictions</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <h3>Instant Results</h3>
-                <p>Get your loan approval prediction in seconds, not days</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Secure & Private</h3>
-                <p>Your financial data is encrypted and never stored on our servers</p>
-            </div>
-        </section>
-
-        <footer class="footer">
-            <p>&copy; 2024 LoanPredict Pro. All rights reserved.</p>
-        </footer>
+    <div class="result-container">
+        <h1>Loan Prediction Result</h1>
+        
+        {% if results == 1 %}
+            <div class="prediction approved">✅ Congratulations! Your loan is likely to be <strong>Approved</strong>.</div>
+        {% else %}
+            <div class="prediction not-approved">❌ Sorry! Your loan is likely to be <strong>Not Approved</strong>.</div>
+        {% endif %}
+        
+        <a href="{{ url_for('predict_datapoint') }}" class="btn">🔄 Try Again</a>
     </div>
-
-    <script>
-        // Add some interactive animations
-        document.addEventListener('DOMContentLoaded', function() {
-            const featureCards = document.querySelectorAll('.feature-card');
-
-            featureCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.2}s`;
-            });
-        });
-    </script>
 </body>
 </html>

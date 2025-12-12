@@ -30,7 +30,9 @@ class DataIngestion:
     def initiate_data_ingestion(self):
         logging.info("Entered the data ingestion method or component")
         try:
-            df = pd.read_csv('/home/hammadali08/PycharmProjects/ML_Project/src/Notebook/data/loan_approval_dataset.csv')
+            # Use relative path from project root
+            data_path = os.path.join('src', 'Notebook', 'data', 'loan_approval_dataset.csv')
+            df = pd.read_csv(data_path)
             logging.info('Read the dataset as dataframe')
 
             os.makedirs(os.path.dirname(self.ingestion_config.train_data_path), exist_ok=True)

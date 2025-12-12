@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  loan-prediction-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: loan-approval-prediction
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PORT=8000
+    volumes:
+      # Mount logs directory for persistent logs
+      - ./logs:/app/logs
+      # Mount artifacts for persistent models
+      - ./artifacts:/app/artifacts
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
