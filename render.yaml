@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: loan-approval-prediction
+    runtime: python
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python -c "from src.Pipeline.training_pipeline import run_training; run_training()"
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --timeout 120 app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+    healthCheckPath: /health
+    plan: free

@@ -59,6 +59,11 @@
 <body>
     <div class="form-container">
         <h1>Loan Approval Prediction</h1>
+        {% if error %}
+        <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:15px;border:1px solid #f5c6cb;">
+            {{ error }}
+        </div>
+        {% endif %}
         <form action="{{ url_for('predict_datapoint') }}" method="post">
             
             <label for="loan_id">Loan ID</label>

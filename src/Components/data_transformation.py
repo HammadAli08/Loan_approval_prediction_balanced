@@ -106,6 +106,8 @@ class DataTransformation:
             if sparse.issparse(X_test_arr):
                 X_test_arr = X_test_arr.toarray()
 
+            logging.info(f"Class distribution: {np.bincount(y_train)}")
+
             train_arr = np.c_[X_train_arr, y_train]
             test_arr = np.c_[X_test_arr, y_test]
 

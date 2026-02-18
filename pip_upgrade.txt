@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/runpy.py", line 192, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/runpy.py", line 85, in _run_code
+    exec(code, run_globals)
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/__main__.py", line 24, in <module>
+    sys.exit(_main())
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/cli/main.py", line 78, in main
+    command = create_command(cmd_name, isolated=("--isolated" in cmd_args))
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/commands/__init__.py", line 114, in create_command
+    module = importlib.import_module(module_path)
+  File "/home/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1014, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 991, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 975, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 671, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 783, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/commands/install.py", line 19, in <module>
+    import pip._internal.self_outdated_check  # noqa: F401
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/self_outdated_check.py", line 19, in <module>
+    from pip._internal.index.package_finder import PackageFinder
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/index/package_finder.py", line 31, in <module>
+    from pip._internal.req import InstallRequirement
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/req/__init__.py", line 8, in <module>
+    from .req_file import parse_requirements
+  File "/mnt/data/hammadali08/PycharmProjects/ML_Project/venv/lib/python3.8/site-packages/pip/_internal/req/req_file.py", line 28, in <module>
+    from pip._internal.utils.encoding import auto_decode
+ModuleNotFoundError: No module named 'pip._internal.utils.encoding'

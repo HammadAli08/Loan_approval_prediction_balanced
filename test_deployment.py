@@ -20,8 +20,7 @@ def test_project_structure():
         '.dockerignore',
         'docker-compose.yml',
         'Readme.md',
-        'DEPLOYMENT.md',
-        '.env.example',
+        'render.yaml',
         'src/__init__.py',
         'src/Exception.py',
         'src/Logger.py',
@@ -73,7 +72,7 @@ def test_python_syntax():
     python_files = []
     for root, dirs, files in os.walk('.'):
         # Skip virtual environments and cache
-        dirs[:] = [d for d in dirs if d not in ['venv', '.venv', '__pycache__', '.git', 'env']]
+        dirs[:] = [d for d in dirs if d not in ['venv', '.venv', 'new_venv', '__pycache__', '.git', 'env']]
         for file in files:
             if file.endswith('.py'):
                 python_files.append(os.path.join(root, file))

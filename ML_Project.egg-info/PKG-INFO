@@ -3,8 +3,17 @@ Name: ML-Project
 Version: 0.0.1
 Summary: An end to end machine learning project
 Author: Hammad Ali Tahir
-Author-email: hammadalitahir8@gmail.com 
-Requires-Dist: pandas
+Author-email: hammadalitahir8@gmail.com
+Requires-Dist: pandas==2.1.4
+Requires-Dist: matplotlib==3.8.2
+Requires-Dist: scikit-learn==1.3.2
+Requires-Dist: dill==0.3.7
+Requires-Dist: numpy==1.26.2
+Requires-Dist: seaborn==0.13.0
+Requires-Dist: flask==3.0.0
+Requires-Dist: gunicorn==21.2.0
+Requires-Dist: imbalanced-learn==0.11.0
+Requires-Dist: requests==2.31.0
 Dynamic: author
 Dynamic: author-email
 Dynamic: requires-dist

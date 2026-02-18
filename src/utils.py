@@ -1,5 +1,3 @@
-# This will have the common utility functions which can be used in different modules of the project
-
 import sys
 import os
 import pandas as pd
@@ -23,19 +21,18 @@ def evaluate_models(X_train, y_train, X_test, y_test, models):
     try:
         report = {}
 
-        for i in range(len(list(models))):
-            model = list(models.values())[i]
-            
-            # Train model directly without GridSearchCV for simplicity
-            model.fit(X_train, y_train)
+        for model_name, model in models.items():
+            try:
+                # Train model directly without GridSearchCV for simplicity
+                model.fit(X_train, y_train)
 
-            y_train_pred = model.predict(X_train)
-            y_test_pred = model.predict(X_test)
+                y_test_pred = model.predict(X_test)
+                test_model_score = accuracy_score(y_test, y_test_pred)
 
-            train_model_score = accuracy_score(y_train, y_train_pred)
-            test_model_score = accuracy_score(y_test, y_test_pred)
-
-            report[list(models.keys())[i]] = test_model_score
+                report[model_name] = test_model_score
+            except Exception as e:
+                print(f"Error training {model_name}: {e}")
+                continue
 
         return report
 
@@ -45,7 +42,7 @@ def evaluate_models(X_train, y_train, X_test, y_test, models):
 def load_object(file_path):
     try:
         with open(file_path, "rb") as file_obj:
-            return pickle.load(file_obj)
+            return dill.load(file_obj)
 
     except Exception as e:
         raise CustomException(e, sys)
